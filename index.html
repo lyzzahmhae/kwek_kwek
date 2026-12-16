@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Egg Kwek-Kwek</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="claude:search" content="A mobile-friendly website for a street food stall selling kwek-kwek made with salted red eggs. Visitors browse the home and ingredients sections and place an order inside the campus through a form. Warm cream, red egg and kwek-kwek orange colors with real food photos, built with Bootstrap 5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+/* VOICE warm, friendly street-food stall
+   IDEA the page behaves like a sunny food cart menu board
+   PICTURE real photos of the kwek-kwek, big and close
+   COLOUR cream ground, red egg #B3261E, kwek-kwek orange #E8742B, dark brown ink
+   TYPE Rubik heavy for signage, Inter for reading */
+:root{color-scheme:light;--cream:#FFF8F2;--red:#B3261E;--red-d:#8A1C14;--orange:#E8742B;--ink:#2B1A14;--muted:#6B4A3F;--line:#F0DCCF;--soft:#FBEADF}
+*{min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+h1,h2,h3,.brand{font-family:Rubik,system-ui,sans-serif;text-wrap:balance}
+.text-muted-w{color:var(--muted)}
+.btn-red{--bs-btn-bg:var(--red);--bs-btn-border-color:var(--red);--bs-btn-color:#fff;--bs-btn-hover-bg:var(--red-d);--bs-btn-hover-border-color:var(--red-d);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--red-d);--bs-btn-focus-shadow-rgb:179,38,30}
+.btn-ink{--bs-btn-color:var(--ink);--bs-btn-border-color:var(--ink);--bs-btn-hover-bg:var(--ink);--bs-btn-hover-color:#fff;--bs-btn-hover-border-color:var(--ink)}
+.btn{min-height:48px;border-radius:999px;font-weight:600;padding-inline:1.5rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn:focus-visible,.form-control:focus,.nav-link:focus-visible{outline:3px solid var(--orange);outline-offset:2px;box-shadow:none}
+@media(max-width:991.98px){.row.g-5{--bs-gutter-x:1.5rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.navbar{background:rgba(255,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo-slot{width:48px;height:48px;border-radius:14px;border:2px dashed #D9A994;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:600;color:#7A4A3A;flex:none}
+.brand{font-weight:800;font-size:1.25rem;color:var(--ink)}
+.navbar .nav-link{color:var(--ink);font-weight:500;padding:.75rem 1rem!important;border-radius:999px}
+.navbar .nav-link:hover{background:var(--soft);color:var(--ink)}
+.navbar-toggler{border:0;width:48px;height:48px}
+</style>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+      <img src="img/logo.png" alt="Red Egg Kwek-Kwek logo" width="56" height="56" style="flex:none">
+      <span class="brand">Red Egg Kwek-Kwek</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><i class="bi bi-list fs-2"></i></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 py-3 py-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ingredients">Ingredients</a></li>
+        <li class="nav-item mt-2 mt-lg-0 ms-lg-2"><a class="btn btn-red w-100" href="#order"><i class="bi bi-bag"></i>Order Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{padding:clamp(32px,6vw,88px) 0}
+.hero h1{font-weight:800;font-size:clamp(2.25rem,5.5vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+.hero .lead{font-size:1.1rem;color:var(--muted);max-width:34rem}
+.hero-pic{position:relative;padding:0 14px 14px 0}
+.hero-pic img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:32px;box-shadow:0 30px 60px -28px rgba(139,40,20,.45)}
+.hero-pic::before{content:"";position:absolute;inset:14px 0 0 14px;background:var(--orange);border-radius:32px;z-index:-1;opacity:.9}
+@media(max-width:575.98px){.hero{padding-top:24px}.hero .row{--bs-gutter-y:2rem}.hero-pic img{aspect-ratio:4/3;border-radius:24px}.hero-pic::before{border-radius:24px}.hero-cta .btn{flex:1 1 0;padding-inline:1rem;font-size:1rem}.chip{font-size:.82rem;padding:.35rem .75rem}}
+.chip{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font-size:.9rem;font-weight:500}
+.chip i{color:var(--red)}
+</style>
+<header id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h1 class="mb-4">Kwek-kwek made with salted red egg.</h1>
+        <p class="lead mb-4">Salted red egg wrapped in orange batter and fried until crispy, so every bite is crunchy outside and rich and salty inside.</p>
+        <div class="d-flex flex-wrap gap-2 mb-4 hero-cta">
+          <a href="#order" class="btn btn-red btn-lg"><i class="bi bi-bag"></i>Order Now</a>
+          <a href="#ingredients" class="btn btn-ink btn-lg">See ingredients</a>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="chip"><i class="bi bi-fire"></i>Cooked to order</span>
+          <span class="chip"><i class="bi bi-droplet"></i>2 dipping sauces</span>
+          <span class="chip"><i class="bi bi-geo-alt"></i>Northeastern College campus</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-pic mx-auto" style="max-width:520px">
+          <img src="img/plate.jpg" alt="Red egg kwek-kwek on a plate, two sliced open to show the salted egg inside, with vinegar and sweet sauce">
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.band-white{background:#fff;border-block:1px solid var(--line)}
+.sec{padding:clamp(48px,7vw,96px) 0}
+.sec h2{font-weight:800;font-size:clamp(2rem,4vw,2.75rem);letter-spacing:-.01em}
+.ing{display:flex;gap:.9rem;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:1.1rem;height:100%}
+.ing i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:#fff}
+.ing h3{font-size:1.05rem;font-weight:600;font-family:Inter,sans-serif;margin:0 0 .2rem}
+.ing p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.45}
+.step{background:var(--soft);border-radius:20px;overflow:hidden;height:100%}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.step div{display:flex;gap:.7rem;align-items:center;padding:.85rem 1rem}
+.step b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Rubik,sans-serif}
+@media(max-width:575.98px){.step{border-radius:16px}.step div{flex-direction:column;align-items:flex-start;gap:.4rem;padding:.75rem .8rem}.step b{width:30px;height:30px;font-size:.9rem}.step span{font-size:.88rem;line-height:1.4}
+.order-card{border-radius:22px}}
+</style>
+<section id="ingredients" class="sec band-white">
+  <div class="container">
+    <div class="row mb-5"><div class="col-lg-7">
+      <h2 class="mb-3">Ingredients</h2>
+      <p class="text-muted-w fs-5 mb-0">Four simple ingredients, made fresh in our kitchen.</p>
+    </div></div>
+    <div class="row g-3 mb-5" id="ingList"></div>
+    <h3 class="h5 fw-semibold mb-3" style="font-family:Inter,sans-serif">How we make it</h3>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="step"><img src="img/s1.jpg" alt="Red eggs being peeled and dusted with cornstarch on a cutting board" loading="lazy"><div><b>1</b><span>Peel the red egg and dust it with cornstarch</span></div></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><img src="img/s2.jpg" alt="Whisking orange batter with flour, cornstarch and annatto nearby" loading="lazy"><div><b>2</b><span>Mix the batter with annatto</span></div></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><img src="img/s3.jpg" alt="Coating a peeled red egg in orange batter with a spoon" loading="lazy"><div><b>3</b><span>Coat the egg in the batter</span></div></div></div>
+      <div class="col-6 col-lg-3"><div class="step"><img src="img/s4.jpg" alt="Freshly fried kwek-kwek on a plate beside the stove with spiced vinegar" loading="lazy"><div><b>4</b><span>Deep-fry until crispy and serve</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.order{background:var(--ink);color:#FFF1E6}
+.order .text-soft{color:#E9D5C9}
+.order-card{background:var(--cream);color:var(--ink);border-radius:28px;padding:clamp(20px,4vw,36px)}
+.form-control{min-height:50px;border-radius:14px;border-color:#CDB3A6;font-size:16px}
+.form-label{font-weight:600;font-size:.9rem}
+.btn-check+.btn-pick{border:2px solid #CDB3A6;color:var(--ink);background:#fff}
+.btn-check:checked+.btn-pick{background:var(--red);border-color:var(--red);color:#fff}
+.qty{display:flex;align-items:center;gap:.5rem}
+.qty button{width:48px;height:48px;border-radius:50%;border:1px solid #CDB3A6;background:#fff;font-size:1.25rem}
+.qty output{min-width:2.5rem;text-align:center;font-size:1.35rem;font-weight:600}
+.price-tag{display:inline-block;background:var(--orange);color:var(--ink);font-weight:700;border-radius:14px;padding:.5rem 1rem}
+</style>
+<section id="order" class="sec order">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h2 class="mb-3">Order Now</h2>
+        <p class="text-soft fs-5">Pickup or delivery inside the Northeastern College campus, Santiago City only. Fill out the form and we'll call or text you to confirm.</p>
+        <span class="price-tag mb-4">₱25 per piece</span>
+      </div>
+      <div class="col-lg-7">
+        <div class="order-card">
+          <form id="orderForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="name">Name</label><input class="form-control" id="name" required maxlength="60" autocomplete="name" placeholder="Juan Dela Cruz"><div class="invalid-feedback">Please enter your name.</div></div>
+              <div class="col-md-6"><label class="form-label" for="phone">Contact number</label><input class="form-control" id="phone" type="tel" inputmode="numeric" required maxlength="16" autocomplete="tel" placeholder="09XX XXX XXXX"><div class="invalid-feedback">Enter an 11-digit number that starts with 09.</div></div>
+              <div class="col-12"><label class="form-label" for="addr">Room / where in campus</label><input class="form-control" id="addr" required maxlength="120" placeholder="e.g. Room 204, Main Building"><div class="invalid-feedback">Enter your room or where you are in campus.</div></div>
+              <div class="col-12"><span class="form-label d-block mb-2">Dipping sauce</span>
+                <div class="d-flex flex-wrap gap-2">
+                  <input type="radio" class="btn-check" name="sauce" id="s1" value="Spiced vinegar" checked><label class="btn btn-pick" for="s1">Spiced vinegar</label>
+                  <input type="radio" class="btn-check" name="sauce" id="s2" value="Sweet sauce"><label class="btn btn-pick" for="s2">Sweet sauce</label>
+                  <input type="radio" class="btn-check" name="sauce" id="s3" value="Both sauces"><label class="btn btn-pick" for="s3">Both</label>
+                </div></div>
+              <div class="col-12"><span class="form-label d-block mb-2">Pickup or delivery</span>
+                <div class="d-flex flex-wrap gap-2">
+                  <input type="radio" class="btn-check" name="mode" id="m1" value="Pickup" checked><label class="btn btn-pick" for="m1"><i class="bi bi-shop"></i>Pickup</label>
+                  <input type="radio" class="btn-check" name="mode" id="m2" value="Delivery"><label class="btn btn-pick" for="m2"><i class="bi bi-bicycle"></i>Delivery</label>
+                </div></div>
+              <div class="col-12"><hr class="my-2" style="border-color:var(--line);opacity:1"></div>
+              <div class="col-sm-6"><span class="form-label d-block mb-2">Quantity</span>
+                <div class="qty"><button type="button" id="dec" aria-label="Decrease quantity">−</button><output id="qty" aria-live="polite">12</output><button type="button" id="inc" aria-label="Increase quantity">+</button></div></div>
+              <div class="col-sm-6 d-flex align-items-end"><button class="btn btn-red btn-lg w-100" type="submit"><i class="bi bi-send"></i>Place order</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:28px 0 96px}
+@media(min-width:992px){footer{padding-bottom:28px}}
+.swal2-popup{font-family:Inter,system-ui,sans-serif;border-radius:24px;padding:1.5rem 1.25rem}
+.swal2-title{font-family:Rubik,sans-serif;color:var(--ink)}
+.swal2-html-container{color:var(--muted)}
+.swal2-styled{border-radius:999px!important;min-height:48px;padding:.6rem 1.4rem!important;font-weight:600}
+.sum{text-align:left;margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:.95rem;color:var(--ink)}
+.sum dt{font-weight:500;color:var(--muted)}.sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.code{font-family:Rubik,sans-serif;font-size:1.4rem;background:var(--soft);border-radius:12px;padding:.3rem .8rem;display:inline-block;color:var(--ink);margin:.4rem 0}
+.m-order{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1030;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transition:opacity .2s,transform .2s}
+.m-order.m-hide{opacity:0;transform:translateY(20px);pointer-events:none}
+</style>
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between gap-2 text-muted-w small">
+    <span>© 2026 Red Egg Kwek-Kwek</span>
+  </div>
+</footer>
+<a href="#order" class="btn btn-red btn-lg m-order m-hide d-lg-none" id="mOrder"><i class="bi bi-bag"></i>Order Now</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+<script>
+{
+  const ING = [
+    ['bi-egg-fill', '#B3261E', 'Salted red egg', 'Boiled salted duck egg, peeled and ready for the batter.'],
+    ['bi-basket2-fill', '#8A5A44', 'Flour and cornstarch', 'The batter base, seasoned with salt, pepper and garlic.'],
+    ['bi-palette-fill', '#E8742B', 'Annatto (atsuete)', 'Gives kwek-kwek its signature orange color.'],
+    ['bi-droplet-fill', '#6B4A3F', 'Dipping sauce', 'Spiced vinegar with onion, garlic and chili, or a sweet sauce.']
+  ];
+  document.getElementById('ingList').innerHTML = ING.map(([ic, c, t, d]) =>
+    `<div class="col-md-6 col-lg-3"><div class="ing"><i class="bi ${ic}" style="background:${c}" aria-hidden="true"></i><div><h3>${t}</h3><p>${d}</p></div></div></div>`).join('');
+
+  const form = document.getElementById('orderForm'), out = document.getElementById('qty');
+  const addr = document.getElementById('addr'), nameEl = document.getElementById('name'), phoneEl = document.getElementById('phone');
+  const MIN = 1, MAX = 50, PRICE = 25;
+  const RED = '#B3261E', INK = '#2B1A14';
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = Swal.mixin({ toast: true, position: 'top', showConfirmButton: false, timer: 2200, timerProgressBar: true });
+
+  let qty = 12;
+  const setQty = (n) => {
+    if (n > MAX) { toast.fire({ icon: 'info', title: `Online orders are up to ${MAX} pieces. For more, please call us.` }); n = MAX; }
+    if (n < MIN) n = MIN;
+    qty = n; out.textContent = qty;
+  };
+  document.getElementById('inc').addEventListener('click', () => setQty(qty + 1));
+  document.getElementById('dec').addEventListener('click', () => setQty(qty - 1));
+
+  const cleanPhone = (raw) => {
+    let d = raw.replace(/\D+/g, '');
+    if (d.length === 12 && d.startsWith('63')) d = '0' + d.slice(2);
+    if (d.length === 10 && d.startsWith('9')) d = '0' + d;
+    return d;
+  };
+  const prettyPhone = (p) => p.slice(0, 4) + ' ' + p.slice(4, 7) + ' ' + p.slice(7);
+
+  const check = () => {
+    const problems = [];
+    const delivery = form.mode.value === 'Delivery';
+    const name = nameEl.value.trim(), phone = cleanPhone(phoneEl.value), address = addr.value.trim();
+    const bad = (el, on) => el.classList.toggle('is-invalid', on);
+    bad(nameEl, name.length < 2 || !/^[\p{L}\s.'-]+$/u.test(name));
+    if (nameEl.classList.contains('is-invalid')) problems.push('Enter your name (letters only).');
+    bad(phoneEl, !/^09\d{9}$/.test(phone));
+    if (phoneEl.classList.contains('is-invalid')) problems.push('Enter an 11-digit mobile number that starts with 09.');
+    bad(addr, address.length < 2);
+    if (addr.classList.contains('is-invalid')) problems.push('Enter your room or where you are in campus.');
+    return { problems, name, phone, address, delivery };
+  };
+  [nameEl, phoneEl, addr].forEach((el) => el.addEventListener('input', () => el.classList.remove('is-invalid')));
+  
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const r = check();
+    if (r.problems.length) {
+      Swal.fire({
+        icon: 'error', title: 'Please check your order',
+        html: '<ul style="text-align:left;margin:0;padding-left:1.2rem">' + r.problems.map((p) => `<li>${esc(p)}</li>`).join('') + '</ul>',
+        confirmButtonText: 'OK, fix it', confirmButtonColor: RED,
+      });
+      return;
+    }
+    const sauce = form.sauce.value, mode = form.mode.value;
+    const ask = await Swal.fire({
+      title: 'Confirm your order',
+      html: `<dl class="sum">
+        <dt>Name</dt><dd>${esc(r.name)}</dd>
+        <dt>Mobile</dt><dd>${esc(prettyPhone(r.phone))}</dd>
+        <dt>Order</dt><dd>${qty} pcs kwek-kwek</dd>
+        <dt>Sauce</dt><dd>${esc(sauce)}</dd>
+        <dt>Room</dt><dd>${esc(r.address)}</dd>
+        <dt>Get it by</dt><dd>${esc(mode)}</dd>
+        <dt>Total</dt><dd>₱${(qty * PRICE).toLocaleString('en-PH')}.00 <span style="font-weight:400">(₱${PRICE} each)</span></dd>
+      </dl>
+      <p class="small mt-3 mb-0">We'll call or text this number to confirm before cooking.</p>`,
+      showCancelButton: true, reverseButtons: true, focusConfirm: true,
+      confirmButtonText: 'Place order', cancelButtonText: 'Edit',
+      confirmButtonColor: RED, cancelButtonColor: '#8C7A72',
+    });
+    if (!ask.isConfirmed) return;
+
+    await Swal.fire({ title: 'Sending your order…', allowOutsideClick: false, timer: 900, didOpen: () => Swal.showLoading() });
+
+    const code = 'RE-' + Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
+    await Swal.fire({
+      icon: 'success',
+      title: `Salamat, ${esc(r.name.split(' ')[0])}!`,
+      html: `We got your order.<br>Your order code is<br><span class="code">${code}</span><br>We'll call or text <b>${esc(prettyPhone(r.phone))}</b> to confirm before we start cooking.`,
+      confirmButtonText: 'Done', confirmButtonColor: RED,
+    });
+    form.reset(); setQty(12);
+  });
+
+  const mOrder = document.getElementById('mOrder'), orderSec = document.getElementById('order');
+  const seen = new Set();
+  const io = new IntersectionObserver((ens) => {
+    ens.forEach((en) => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
+    mOrder.classList.toggle('m-hide', seen.size > 0);
+  });
+  io.observe(orderSec); io.observe(document.querySelector('.hero-cta'));
+
+  document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => {
+    const c = bootstrap.Collapse.getInstance(document.getElementById('menu')); if (c) c.hide();
+  }));
+}
+</script>
+</body>
+</html>
